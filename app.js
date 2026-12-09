@@ -1,4 +1,4 @@
-import { parseMidi, judge, noteName, keyLayout, keyRange, toMusicXML, drill } from './core.js';
+import { parseMidi, judge, noteName, keyLayout, keyRange, toMusicXML, drill, parseMidiFile, midiToMusicXML } from './core.js';
 import { SONGS } from './songs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -221,13 +221,18 @@ function readFile(file) {
 async function importFiles(files) {
   let last;
   for (const file of files) {
-    if (!/\.(musicxml|xml|mxl)$/i.test(file.name)) {
-      showMsg(`${file.name} is not MusicXML. Open it in MuseScore, then File > Export > MusicXML.`);
+    const name = file.name.replace(/\.[^.]+$/, '');
+    const isMidi = /\.midi?$/i.test(file.name);
+    if (!isMidi && !/\.(musicxml|xml|mxl)$/i.test(file.name)) {
+      showMsg(`${file.name}: the app takes MIDI (.mid) or MusicXML (.musicxml, .xml, .mxl) files.`);
       continue;
     }
-    const data = await readFile(file);
-    try { await osmd.load(data); } catch (e) { showMsg(`Could not read ${file.name}: ${e.message}`); continue; }
-    const name = file.name.replace(/\.[^.]+$/, '');
+    let data;
+    try {
+      // MIDI is converted to MusicXML once, here, so saved songs all load the same way.
+      data = isMidi ? midiToMusicXML(name, parseMidiFile(new Uint8Array(await file.arrayBuffer()))) : await readFile(file);
+      await osmd.load(data);
+    } catch (e) { showMsg(`Could not read ${file.name}: ${e.message}`); continue; }
     const songs = store.get('songs', []).filter((s) => s.name !== name);
     songs.push({ name, data });
     // shortcut: localStorage holds about 5 MB of songs; move to IndexedDB if the library outgrows it.
