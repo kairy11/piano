@@ -24,7 +24,7 @@ const keyEls = new Map(), layout = new Map();
 // ---- Songs ----
 function songList() {
   return [
-    ...SONGS.map((s) => ({ key: 'b:' + s.name, name: s.name, group: 'Songs', data: () => toMusicXML(s.name, s.staves) })),
+    ...SONGS.map((s) => ({ key: 'b:' + s.name, name: s.name, group: s.group || 'Songs', data: () => toMusicXML(s.name, s.staves) })),
     { key: 'd:G', name: 'Note drill: treble', group: 'Note drills', data: () => drill('G') },
     { key: 'd:F', name: 'Note drill: bass', group: 'Note drills', data: () => drill('F') },
     ...store.get('songs', []).map((s) => ({ key: 'u:' + s.name, name: s.name, group: 'My songs', data: () => s.data, mine: true })),
