@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piano Practice</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@3.0.0/build/opensheetmusicdisplay.min.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <select id="song" aria-label="Song"></select>
+  <button id="import" title="Import MusicXML (.musicxml, .xml, .mxl). You can also drop files on the page.">Import</button>
+  <input id="file" type="file" accept=".musicxml,.xml,.mxl" multiple hidden>
+  <button id="delete" hidden>Delete</button>
+  <div class="seg" role="group" aria-label="Hands">
+    <button data-hand="right">Right</button><button data-hand="left">Left</button><button data-hand="both">Both</button>
+  </div>
+  <label><input type="checkbox" data-aid="roll"> Falling notes</label>
+  <label><input type="checkbox" data-aid="hints"> Key hints</label>
+  <label><input type="checkbox" data-aid="names"> Note names</label>
+  <span id="midi">Connecting…</span>
+</header>
+<main>
+  <div id="paper"><div id="sheet"></div></div>
+  <div id="controls">
+    <button id="prev" aria-label="Back one note">‹</button>
+    <button id="restart">Restart</button>
+    <button id="next" aria-label="Skip one note">›</button>
+    <span id="stats"></span>
+    <div id="progress"><i></i></div>
+  </div>
+  <div id="roll"><div id="lane"></div></div>
+  <div id="keys"></div>
+</main>
+<div id="done" hidden>
+  <div>
+    <h2>Done</h2>
+    <p id="result"></p>
+    <p id="tip"></p>
+    <button id="again">Play again</button>
+  </div>
+</div>
+<div id="msg" role="status" hidden></div>
+</body>
+</html>
