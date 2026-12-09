@@ -12,7 +12,8 @@
 <header>
   <select id="song" aria-label="Song"></select>
   <button id="import" title="Import MusicXML (.musicxml, .xml, .mxl). You can also drop files on the page.">Import</button>
-  <input id="file" type="file" accept=".musicxml,.xml,.mxl" multiple hidden>
+  <!-- no accept filter: iOS greys out .musicxml files it has no type for; app.js checks the extension -->
+  <input id="file" type="file" multiple hidden>
   <button id="delete" hidden>Delete</button>
   <div class="seg" role="group" aria-label="Hands">
     <button data-hand="right">Right</button><button data-hand="left">Left</button><button data-hand="both">Both</button>

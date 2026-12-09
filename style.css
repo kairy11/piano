@@ -58,4 +58,15 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 #tip { color: var(--dim); }
 #msg { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; max-width: 90vw; z-index: 5; }
 [hidden] { display: none !important; }
+/* Phone on its side: tighter header and margins so the music gets the room. */
+@media (max-height: 500px) {
+  header { gap: 6px; padding: 4px 8px; font-size: 13px; }
+  select, button { min-height: 30px; padding: 3px 8px; }
+  #midi { font-size: 11px; }
+  #paper { margin: 4px 8px 0; }
+  #controls { padding: 3px 8px; }
+  #controls button { min-height: 26px; }
+  #roll, #keys { margin-left: 8px; margin-right: 8px; }
+  #keys { height: 84px; margin-bottom: 6px; }
+}
 @media (prefers-reduced-motion: reduce) { #lane, #progress i { transition: none; } }

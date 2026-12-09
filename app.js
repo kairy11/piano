@@ -271,9 +271,18 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 $('song').onchange = (e) => loadSong(e.target.value);
 $('import').onclick = () => $('file').click();
 $('file').onchange = (e) => { importFiles([...e.target.files]); e.target.value = ''; };
+// Tap twice to delete: in-app browsers on iPhone often block confirm() popups.
+let deleteArmed;
 $('delete').onclick = () => {
   const name = songKey.slice(2);
-  if (!confirm(`Delete "${name}" from My songs?`)) return;
+  if (!deleteArmed) {
+    $('delete').textContent = 'Tap again to delete';
+    deleteArmed = setTimeout(() => { deleteArmed = null; $('delete').textContent = 'Delete'; }, 3000);
+    return;
+  }
+  clearTimeout(deleteArmed);
+  deleteArmed = null;
+  $('delete').textContent = 'Delete';
   store.set('songs', store.get('songs', []).filter((s) => s.name !== name));
   fillSelect();
   loadSong($('song').value);
